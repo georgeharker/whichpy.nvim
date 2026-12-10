@@ -37,7 +37,7 @@ function M:set_python_path(client, python_path)
   if python_path then
     client.settings =
       vim.tbl_deep_extend("force", client.settings, { python = { pythonPath = python_path } })
-    client.notify("workspace/didChangeConfiguration", { settings = nil })
+    client:notify("workspace/didChangeConfiguration", { settings = nil })
   else
     vim.cmd(("lsp restart %s"):format(client.name))
   end
